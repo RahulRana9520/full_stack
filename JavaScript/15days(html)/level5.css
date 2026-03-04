@@ -1,0 +1,17 @@
+.loader{
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    border: 20px solid red;
+    border-top: 20px solid black ;
+    animation: spinAnimation 3s ease-in 0s infinite normal;
+}
+
+@keyframes spinAnimation {
+    from{ 
+        transform: rotate(0deg);
+    }
+    to{
+        transform: rotate(360deg);
+    }
+}

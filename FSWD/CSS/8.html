@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Position Properties</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .container {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #e0e0e0;
+            border: 2px solid #333;
+            height: 200px;
+            position: relative;
+        }
+        
+        .box {
+            width: 100px;
+            height: 100px;
+            margin: 10px;
+            padding: 10px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .static {
+            background-color: #ff6b6b;
+            position: static;
+        }
+        
+        .relative {
+            background-color: #4ecdc4;
+            position: relative;
+            top: 20px;
+            left: 30px;
+        }
+        
+        .absolute {
+            background-color: #ffd93d;
+            position: absolute;
+            top: 50px;
+            right: 20px;
+        }
+        
+        .fixed {
+            background-color: #a8e6cf;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        
+        .sticky {
+            background-color: #ff8c94;
+            position: sticky;
+            top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS Position Properties</h1>
+    
+    <h2>1. Static (Default)</h2>
+    <div class="container">
+        <div class="box static">Static</div>
+        <p>Static position is the default. Elements appear in normal document flow.</p>
+    </div>
+    
+    <h2>2. Relative</h2>
+    <div class="container">
+        <div class="box relative">Relative</div>
+        <p>Relative position moves element relative to its normal position.</p>
+    </div>
+    
+    <h2>3. Absolute</h2>
+    <div class="container">
+        <div class="box absolute">Absolute</div>
+        <p>Absolute position is relative to the nearest positioned parent.</p>
+    </div>
+    
+    <h2>4. Fixed</h2>
+    <p>Scroll to see the fixed box stay in place at bottom-right corner.</p>
+    <div class="box fixed">Fixed</div>
+    <p>Dummy content to enable scrolling...</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+    
+    <h2>5. Sticky</h2>
+    <div class="box sticky">Sticky</div>
+    <p>BMW (Bayerische Motoren Werke) is a German automobile manufacturer known for luxury, innovation, and performance. Founded in 1916, BMW originally produced aircraft engines before moving into motorcycles and automobiles. The brand is famous for its powerful inline-6 engines, precise handling, and driver-focused design. Models like the 3 Series, 5 Series, and X Series combine comfort with sporty dynamics. BMW’s M division produces high-performance vehicles delivering over 600 horsepower in models like the M5. The company also invests heavily in electric mobility through its i Series, including the i4 and iX, promoting sustainable yet thrilling driving experiences. </p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+</body>
+</html>

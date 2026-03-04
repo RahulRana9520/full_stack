@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Map Example</title>
+</head>
+<body>
+
+<h2>Image Map Demo</h2>
+
+<img src="computer.png" usemap="#computerMap" alt="Computer" width="400">
+
+<map name="computerMap">
+    <area shape="rect" coords="50,50,150,150"
+          href="#monitor" alt="Monitor">
+    <area shape="circle" coords="250,100,40"
+          href="#cpu" alt="CPU">
+    <area shape="rect" coords="100,200,300,260"
+          href="#keyboard" alt="Keyboard">
+</map>
+
+<h3 id="monitor">Monitor</h3>
+<p>This is the monitor information.</p>
+
+<h3 id="cpu">CPU</h3>
+<p>This is the CPU information.</p>
+
+<h3 id="keyboard">Keyboard</h3>
+<p>This is the keyboard information.</p>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+#One{
+    text-transform: capitalize;
+}
+h1{
+    text-align: center;
+}
+#text{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+*{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+#outer{
+    font-size: 20px;
+}
+#inner{
+    font-size: 40px;
+}
+div{
+    height: 100px;
+    width: 100px;
+    background-color: aquamarine;
+    border: 5px solid orange;
+    border-radius: 7px;
+}

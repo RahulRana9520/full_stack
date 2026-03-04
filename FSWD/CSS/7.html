@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Position and Repeat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        
+        .box {
+            width: 400px;
+            height: 200px;
+            margin: 20px 0;
+            border: 2px solid #333;
+            padding: 10px;
+        }
+        
+        .repeat-x {
+            background-image: url('img/BMW.jpg');
+            background-repeat: repeat-x;
+            background-position: left top;
+            background-size: 20%;
+        }
+        
+        .repeat-y {
+            background-image: url('img/BMW.jpg ');
+            background-repeat: repeat-y;
+            background-position: top left;
+            background-size: 20%;
+        }
+        
+        .no-repeat {
+            background-image: url('img/BMW.jpg');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 20%;
+        }
+        
+        .repeat-all {
+            background-image: url('img/BMW.jpg');
+            background-repeat: repeat;
+            background-position: 0 0;
+            background-size: 20%;
+        }
+    </style>
+</head>
+<body>
+    <h1>Background Position and Repeat</h1>
+    
+    <h2>Repeat Horizontally (repeat-x)</h2>
+    <div class="box repeat-x">
+        <p>Background repeats only horizontally</p>
+    </div>
+    
+    <h2>Repeat Vertically (repeat-y)</h2>
+    <div class="box repeat-y">
+        <p>Background repeats only vertically</p>
+    </div>
+    
+    <h2>No Repeat (no-repeat)</h2>
+    <div class="box no-repeat">
+        <p>Background image appears only once</p>
+    </div>
+    
+    <h2>Repeat All (repeat)</h2>
+    <div class="box repeat-all">
+        <p>Background repeats both horizontally and vertically</p>
+    </div>
+</body>
+</html>

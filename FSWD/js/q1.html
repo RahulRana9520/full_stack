@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Credit Card Validation</title>
+</head>
+<body>
+
+<h2>Credit Card Validator</h2>
+
+<input type="text" id="cardNumber" placeholder="Enter Card Number">
+<button onclick="validateCard()">Validate</button>
+
+<p id="result"></p>
+
+<script>
+function validateCard() {
+    let card = document.getElementById("cardNumber").value;
+    let result = document.getElementById("result");
+
+    if (!/^\d+$/.test(card)) {
+        result.innerHTML = "Invalid: Only digits allowed";
+        return;
+    }
+
+    let length = card.length;
+    let prefix2 = parseInt(card.substring(0, 2));
+    let prefix1 = parseInt(card.charAt(0));
+
+    // MasterCard
+    if (length === 16 && prefix2 >= 51 && prefix2 <= 55) {
+        result.innerHTML = "Valid MasterCard";
+    }
+
+    // Visa
+    else if ((length === 13 || length === 16) && prefix1 === 4) {
+        result.innerHTML = "Valid Visa Card";
+    }
+
+    // American Express
+    else if (length === 15 && (prefix2 === 34 || prefix2 === 37)) {
+        result.innerHTML = "Valid American Express Card";
+    }
+
+    else {
+        result.innerHTML = "Invalid Card Number";
+    }
+}
+</script>
+
+</body>
+</html>
