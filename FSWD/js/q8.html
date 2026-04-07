@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Maruti Car Survey</title>
+
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+}
+
+table{
+    border-collapse: collapse;
+    margin:auto;
+    margin-top:20px;
+}
+
+th, td{
+    border:1px solid black;
+    padding:10px;
+    width:120px;
+}
+
+th{
+    background:#ddd;
+}
+
+form{
+    margin-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Maruti Car Survey</h2>
+
+<form>
+
+Select City:
+<select id="city">
+<option value="Delhi">Delhi</option>
+<option value="Mumbai">Mumbai</option>
+<option value="Chennai">Chennai</option>
+<option value="Kolkata">Kolkata</option>
+</select>
+
+Select Car Model:
+<select id="car">
+<option value="k10">Maruti-K10</option>
+<option value="zen">Zen-Astelo</option>
+<option value="wagonr">Wagnor</option>
+<option value="sx4">Maruti-SX4</option>
+</select>
+
+<br><br>
+
+<button type="button" onclick="addData()">Submit</button>
+
+</form>
+
+<table>
+
+<tr>
+<th></th>
+<th>Maruti-K10</th>
+<th>Zen-Astelo</th>
+<th>Wagnor</th>
+<th>Maruti-SX4</th>
+</tr>
+
+<tr>
+<th>Delhi</th>
+<td id="Delhi-k10">0</td>
+<td id="Delhi-zen">0</td>
+<td id="Delhi-wagonr">0</td>
+<td id="Delhi-sx4">0</td>
+</tr>
+
+<tr>
+<th>Mumbai</th>
+<td id="Mumbai-k10">0</td>
+<td id="Mumbai-zen">0</td>
+<td id="Mumbai-wagonr">0</td>
+<td id="Mumbai-sx4">0</td>
+</tr>
+
+<tr>
+<th>Chennai</th>
+<td id="Chennai-k10">0</td>
+<td id="Chennai-zen">0</td>
+<td id="Chennai-wagonr">0</td>
+<td id="Chennai-sx4">0</td>
+</tr>
+
+<tr>
+<th>Kolkata</th>
+<td id="Kolkata-k10">0</td>
+<td id="Kolkata-zen">0</td>
+<td id="Kolkata-wagonr">0</td>
+<td id="Kolkata-sx4">0</td>
+</tr>
+
+</table>
+
+<script>
+
+function addData(){
+
+let city = document.getElementById("city").value;
+let car = document.getElementById("car").value;
+
+let cell = document.getElementById(city + "-" + car);
+
+let count = parseInt(cell.innerHTML);
+
+cell.innerHTML = count + 1;
+
+}
+
+</script>
+
+</body>
+</html>

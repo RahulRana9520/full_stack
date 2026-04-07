@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 11</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Maruti Car Survey</h2>
+        
+        <div class="form-section">
+            <label for="city">Select Metro City:</label>
+            <select id="city">
+                <option value="">-- Select City --</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Kolkata">Kolkata</option>
+            </select>
+            
+            <label for="model">Select Maruti Model:</label>
+            <select id="model">
+                <option value="">-- Select Model --</option>
+                <option value="Maruti-K10">Maruti-K10</option>
+                <option value="Zen-Astelo">Zen-Astelo</option>
+                <option value="Wagnor">Wagnor</option>
+                <option value="Maruti-SX4">Maruti-SX4</option>
+            </select>
+            
+            <label for="count">Number of Cars:</label>
+            <input type="number" id="count" placeholder="Enter count" min="1">
+            
+            <button onclick="addEntry()">Add Entry</button>
+            <button onclick="clearData()">Clear All Data</button>
+        </div>
+        
+        <h3>Survey Report</h3>
+        <table id="reportTable">
+            <thead>
+                <tr>
+                    <th>City/Model</th>
+                    <th>Maruti-K10</th>
+                    <th>Zen-Astelo</th>
+                    <th>Wagnor</th>
+                    <th>Maruti-SX4</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Delhi</td>
+                    <td id="delhi-k10">0</td>
+                    <td id="delhi-zen">0</td>
+                    <td id="delhi-wag">0</td>
+                    <td id="delhi-sx4">0</td>
+                    <td id="delhi-total">0</td>
+                </tr>
+                <tr>
+                    <td>Mumbai</td>
+                    <td id="mumbai-k10">0</td>
+                    <td id="mumbai-zen">0</td>
+                    <td id="mumbai-wag">0</td>
+                    <td id="mumbai-sx4">0</td>
+                    <td id="mumbai-total">0</td>
+                </tr>
+                <tr>
+                    <td>Chennai</td>
+                    <td id="chennai-k10">0</td>
+                    <td id="chennai-zen">0</td>
+                    <td id="chennai-wag">0</td>
+                    <td id="chennai-sx4">0</td>
+                    <td id="chennai-total">0</td>
+                </tr>
+                <tr>
+                    <td>Kolkata</td>
+                    <td id="kolkata-k10">0</td>
+                    <td id="kolkata-zen">0</td>
+                    <td id="kolkata-wag">0</td>
+                    <td id="kolkata-sx4">0</td>
+                    <td id="kolkata-total">0</td>
+                </tr>
+                <tr style="font-weight: bold;">
+                    <td>Total</td>
+                    <td id="total-k10">0</td>
+                    <td id="total-zen">0</td>
+                    <td id="total-wag">0</td>
+                    <td id="total-sx4">0</td>
+                    <td id="grand-total">0</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Data storage
+        const data = {
+            'Delhi': {'Maruti-K10': 0, 'Zen-Astelo': 0, 'Wagnor': 0, 'Maruti-SX4': 0},
+            'Mumbai': {'Maruti-K10': 0, 'Zen-Astelo': 0, 'Wagnor': 0, 'Maruti-SX4': 0},
+            'Chennai': {'Maruti-K10': 0, 'Zen-Astelo': 0, 'Wagnor': 0, 'Maruti-SX4': 0},
+            'Kolkata': {'Maruti-K10': 0, 'Zen-Astelo': 0, 'Wagnor': 0, 'Maruti-SX4': 0}
+        };
+
+        function addEntry() {
+            const city = document.getElementById('city').value;
+            const model = document.getElementById('model').value;
+            const count = parseInt(document.getElementById('count').value) || 0;
+            
+            if (!city || !model || count === 0) {
+                alert('Please select city, model, and enter count');
+                return;
+            }
+            
+            data[city][model] += count;
+            updateTable();
+            
+            document.getElementById('city').value = '';
+            document.getElementById('model').value = '';
+            document.getElementById('count').value = '';
+        }
+
+        function updateTable() {
+            const cities = ['Delhi', 'Mumbai', 'Chennai', 'Kolkata'];
+            const models = ['Maruti-K10', 'Zen-Astelo', 'Wagnor', 'Maruti-SX4'];
+            
+            cities.forEach(city => {
+                const lowerCity = city.toLowerCase();
+                let cityTotal = 0;
+                
+                models.forEach((model, index) => {
+                    const count = data[city][model];
+                    const modelIds = [`${lowerCity}-k10`, `${lowerCity}-zen`, `${lowerCity}-wag`, `${lowerCity}-sx4`];
+                    document.getElementById(modelIds[index]).textContent = count;
+                    cityTotal += count;
+                });
+                
+                document.getElementById(`${lowerCity}-total`).textContent = cityTotal;
+            });
+            
+            let grandTotal = 0;
+            models.forEach((model, index) => {
+                let modelTotal = 0;
+                const totalIds = ['total-k10', 'total-zen', 'total-wag', 'total-sx4'];
+                
+                cities.forEach(city => {
+                    modelTotal += data[city][model];
+                });
+                
+                document.getElementById(totalIds[index]).textContent = modelTotal;
+                grandTotal += modelTotal;
+            });
+            
+            document.getElementById('grand-total').textContent = grandTotal;
+        }
+
+        function clearData() {
+            if (confirm('Are you sure you want to clear all data?')) {
+                for (let city in data) {
+                    for (let model in data[city]) {
+                        data[city][model] = 0;
+                    }
+                }
+                updateTable();
+            }
+        }
+    </script>
+</body>
+</html>

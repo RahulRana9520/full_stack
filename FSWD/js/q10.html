@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 10</title>
+    </head>
+<body>
+    <div class="container">
+        <h2>Case Converter</h2>
+        <label for="input">Enter Text:</label>
+        <textarea id="input" placeholder="Enter text with mixed cases"></textarea>
+        
+        <button onclick="swapCase()">Swap Case</button>
+        
+        <label for="output">Output:</label>
+        <textarea id="output" readonly placeholder="Result will appear here"></textarea>
+    </div>
+
+    <script>
+        function swapCase() {
+            const input = document.getElementById('input').value;
+            let result = '';
+            
+            for (let i = 0; i < input.length; i++) {
+                if (input[i] === input[i].toUpperCase()) {
+                    result += input[i].toLowerCase();
+                } else {
+                    result += input[i].toUpperCase();
+                }
+            }
+            
+            document.getElementById('output').value = result;
+        }
+    </script>
+</body>
+</html>

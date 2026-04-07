@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 8</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Phone Number Parser</h2>
+        <label for="phone">Enter Phone Number (Format: (555)555-555):</label>
+        <input type="text" id="phone" placeholder="(555)555-555">
+        
+        <button onclick="parsePhone()">Parse Phone Number</button>
+        
+        <label for="areaCode">Area Code:</label>
+        <input type="text" id="areaCode" readonly>
+        
+        <label for="lastFour">Last Four Digits:</label>
+        <input type="text" id="lastFour" readonly>
+    </div>
+
+    <script>
+        function parsePhone() {
+            const phone = document.getElementById('phone').value;
+            const cleaned = phone.replace(/[()-]/g, '');
+            const areaCode = cleaned.substring(0, 3);
+            const lastFour = cleaned.substring(cleaned.length - 4);
+            document.getElementById('areaCode').value = areaCode;
+            document.getElementById('lastFour').value = lastFour;
+        }
+    </script>
+</body>
+</html>

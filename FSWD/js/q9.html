@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 9</title>
+</head>
+<body>
+    <div class="container">
+        <h2>String and Number Functions</h2>
+        
+        <div class="section">
+            <h3>a) Find Left-most Vowel Position</h3>
+            <label for="string">Enter a String:</label>
+            <input type="text" id="string" placeholder="Enter a string">
+            <button onclick="findVowel()">Find Vowel</button>
+            <div id="vowelResult" class="result"></div>
+        </div>
+        
+        <div class="section">
+            <h3>b) Reverse Number Digits</h3>
+            <label for="number">Enter a Number:</label>
+            <input type="number" id="number" placeholder="Enter a number">
+            <button onclick="reverseNumber()">Reverse Number</button>
+            <div id="reverseResult" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        function findVowel() {
+            const str = document.getElementById('string').value.toLowerCase();
+            const vowels = 'aeiou';
+            
+            for (let i = 0; i < str.length; i++) {
+                if (vowels.includes(str[i])) {
+                    document.getElementById('vowelResult').innerHTML = 
+                        `Position of left-most vowel: ${i} (Character: '${str[i]}')`;
+                    return;
+                }
+            }
+            document.getElementById('vowelResult').innerHTML = 'No vowel found in the string';
+        }
+        
+        function reverseNumber() {
+            const num = document.getElementById('number').value;
+            const reversed = num.split('').reverse().join('');
+            document.getElementById('reverseResult').innerHTML = 
+                `Original: ${num}<br>Reversed: ${reversed}`;
+        }
+    </script>
+</body>
+</html>
