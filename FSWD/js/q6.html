@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Running Clock</title>
+
+    <style>
+        body{
+            text-align:center;
+            margin-top:100px;
+            font-family:Arial;
+            background-color:lightblue;
+        }
+
+        #clock{
+            font-size:50px;
+            color:darkblue;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Digital Clock</h1>
+
+    <div id="clock"></div>
+
+<script>
+
+function showTime()
+{
+    let date = new Date();
+
+    let hr = date.getHours();
+    let min = date.getMinutes();
+    let sec = date.getSeconds();
+
+    // Add 0 before single digit
+    if(hr < 10)
+        hr = "0" + hr;
+
+    if(min < 10)
+        min = "0" + min;
+
+    if(sec < 10)
+        sec = "0" + sec;
+
+    let time = hr + ":" + min + ":" + sec;
+
+    document.getElementById("clock").innerHTML = time;
+}
+
+// Update every second
+setInterval(showTime,1000);
+
+showTime();
+
+</script>
+
+</body>
+</html>

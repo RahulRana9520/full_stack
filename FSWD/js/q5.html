@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Self Modifying Web Page</title>
+
+    <style>
+        body{
+            text-align:center;
+            font-family:Arial;
+            margin-top:100px;
+        }
+    </style>
+</head>
+
+<body id="bg">
+
+    <h1 id="heading">Welcome to My Web Page</h1>
+
+    <p id="text">
+        This page changes automatically every minute.
+    </p>
+
+<script>
+
+function changePage()
+{
+    // Random background colors
+    let colors = ["lightblue","lightgreen","pink","yellow","orange"];
+
+    // Random messages
+    let messages = [
+        "Page Modified Successfully",
+        "Welcome User",
+        "Color Changed",
+        "JavaScript is Running",
+        "Web Page Updated"
+    ];
+
+    // Random color
+    let randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+    // Random message
+    let randomMessage = messages[Math.floor(Math.random() * messages.length)];
+
+    // Change background
+    document.getElementById("bg").style.backgroundColor = randomColor;
+
+    // Change heading
+    document.getElementById("heading").innerHTML = randomMessage;
+
+    // Change paragraph
+    document.getElementById("text").innerHTML =
+    "Last Updated: " + new Date();
+}
+
+// Change page every 1 minute
+setInterval(changePage, 60000);
+
+</script>
+
+</body>
+</html>

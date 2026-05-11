@@ -1,5 +1,4 @@
 // Adapter for case-insensitive environments: re-export default from App.js
-export { default } from './App';
 import React, { useState } from "react";
 
 function UserForm() {

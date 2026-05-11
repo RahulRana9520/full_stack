@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birth Day Finder</title>
+</head>
+
+<body>
+
+    <h2>Find Day of Birth</h2>
+
+    Enter Your Birthdate:
+    <input type="date" id="dob">
+
+    <br><br>
+
+    <button onclick="findDay()">Find Day</button>
+
+<script>
+
+function findDay()
+{
+    // Get input date
+    let birthDate = document.getElementById("dob").value;
+
+    // Create date object
+    let date = new Date(birthDate);
+
+    // Array of days
+    let days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+    ];
+
+    // Get day number
+    let dayNumber = date.getDay();
+
+    // Get actual day name
+    let dayName = days[dayNumber];
+
+    // Display message
+    alert("You were born on: " + dayName);
+}
+
+</script>
+
+</body>
+</html>
